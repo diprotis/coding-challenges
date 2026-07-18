@@ -1,0 +1,25 @@
+[project]
+name = "coding-challenges"
+version = "0.1.0"
+description = "Workspace root for codingchallenges.fyi solutions"
+requires-python = ">=3.12"
+dependencies = [
+    "ccwc",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["challenges/*"]
+
+[tool.uv.sources]
+ccwc = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["challenges"]
