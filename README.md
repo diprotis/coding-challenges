@@ -51,7 +51,7 @@ docs/                   design docs
 ## How each challenge gets done
 
 1. **Scaffold** — paste the challenge link, the agent creates `challenges/NN-slug/` with stubs and real fixture data (no implementation).
-2. **Study** — generate a study chapter on the underlying concepts; ask the tutor agent questions until the theory is clear.
+2. **Study** — generate a study chapter on the underlying concepts; ask the tutor agent questions until the theory is clear. The first one, [`chapters/python-cli-tools/`](chapters/python-cli-tools/roadmap.md), covers everything behind challenge 01: stream/file I/O, `argparse`, packaging with `uv`, and shipping executables — 9 phases with a 32-item runnable practice ladder.
 3. **TDD** — the agent writes failing tests pinned to the challenge's published expected outputs; I implement until green.
 4. **Verify** — run the real tool against the real fixture and cross-check the numbers against the challenge page.
 
