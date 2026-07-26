@@ -7,4 +7,4 @@ from __future__ import annotations
 
 def shout(text: str) -> str:
     """Return TEXT uppercased. See README.md for examples and constraints."""
-    raise NotImplementedError("implement me — see README.md")
+    return text.upper()

@@ -11,3 +11,4 @@ def test_fixture_matches_published_byte_count():
 
 def test_fixture_matches_published_line_count():
     assert FIXTURE.read_bytes().count(b"\n") == 7145
+

@@ -11,4 +11,11 @@ def fhead(path: str, n: int = 10) -> list[str]:
     newlines. Read lazily: stop after `n` lines — do not slurp the whole file.
     `n <= 0` returns []. See README.md for examples and constraints.
     """
-    raise NotImplementedError("implement me — see README.md")
+    with open(path, mode="r", encoding="utf-8") as f:
+        lines = []
+        for _ in range(n):
+            line = f.readline()
+            if not line:
+                break
+            lines.append(line.rstrip("\n"))
+    return lines

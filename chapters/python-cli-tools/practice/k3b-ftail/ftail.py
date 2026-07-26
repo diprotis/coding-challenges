@@ -4,6 +4,7 @@ Reader: implement `ftail` so test_ftail.py passes. See README.md for the
 scenario, examples, and constraints.
 """
 from __future__ import annotations
+from collections import deque
 
 
 def ftail(path: str, n: int = 10) -> list[str]:
@@ -11,4 +12,9 @@ def ftail(path: str, n: int = 10) -> list[str]:
     newlines. Hold at most ~`n` lines at once — never the whole file. `n <= 0`
     returns []. See README.md for examples and constraints.
     """
-    raise NotImplementedError("implement me — see README.md")
+    if n <= 0:
+        return []
+    with open(path, mode="r", encoding="utf-8") as f:
+        tail = deque(f, maxlen=n)
+        lines = [line.rstrip("\n") for line in tail]
+    return lines

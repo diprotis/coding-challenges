@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pytest k1a-shout k1b-teeish c1-errcat -q)"
+    ]
+  }
+}

@@ -11,4 +11,13 @@ def errcat(paths: list[str], stdout, stderr) -> int:
     Returns 0 if every path was read successfully, 1 if any path failed.
     See README.md for the scenario and constraints.
     """
-    raise NotImplementedError("implement me — see README.md")
+    exit_code = 0
+    for path in paths:
+        try:
+            with open(file=path, mode="r", encoding="utf-8") as f:
+                stdout.write(f.read())
+        except Exception as e:
+            reason = e.__class__.__name__ 
+            print(f"errcat: {path}: {reason}", file=stderr)
+            exit_code = 1
+    return exit_code

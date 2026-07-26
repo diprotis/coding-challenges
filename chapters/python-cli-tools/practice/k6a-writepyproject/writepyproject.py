@@ -13,4 +13,21 @@ def build_pyproject(name: str, version: str, description: str, entry: str) -> st
     a [build-system] using hatchling, and a [project.scripts] mapping the
     command `name` to `entry`. See README.md.
     """
-    raise NotImplementedError("implement me — see README.md")
+    return f"""
+    [project]
+    name = "{name}"
+    version = "{version}"
+    description = "{description}"
+    requires-python = ">=3.12"
+    dependencies = []
+
+    [project.scripts]
+    {name} = "{entry}"
+
+    [build-system]
+    requires = ["hatchling"]
+    build-backend = "hatchling.build"
+
+    [tool.hatch.build.targets.wheel]
+    packages = ["src/{name}"]
+    """

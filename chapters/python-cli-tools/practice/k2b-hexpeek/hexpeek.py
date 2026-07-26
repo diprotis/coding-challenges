@@ -9,4 +9,6 @@ def hexpeek(path: str, n: int = 16) -> str:
     """Return the first N bytes of the file at PATH as lowercase, space-separated
     hex, e.g. "ca fe ba be". Read in BINARY mode. See README.md for examples.
     """
-    raise NotImplementedError("implement me — see README.md")
+    with open(path, mode="rb") as f:
+        data = f.read(n)
+    return " ".join(f"{byte:02x}" for byte in data[:n])

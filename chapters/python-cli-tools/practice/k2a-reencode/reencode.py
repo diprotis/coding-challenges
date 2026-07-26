@@ -11,4 +11,4 @@ def reencode(data: bytes, from_enc: str, to_enc: str) -> bytes:
     A byte sequence that is not valid in FROM_ENC should raise
     UnicodeDecodeError (let it propagate). See README.md for examples.
     """
-    raise NotImplementedError("implement me — see README.md")
+    return data.decode(from_enc).encode(to_enc)

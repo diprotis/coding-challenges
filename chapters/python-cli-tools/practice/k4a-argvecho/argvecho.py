@@ -14,4 +14,21 @@ def parse_argv(argv: list[str]) -> dict:
     A ``--`` token is the end-of-options marker: every token after it is a
     positional even if it starts with ``-``. See README.md for examples.
     """
-    raise NotImplementedError("implement me — see README.md")
+    options: list[str] = []
+    positionals: list[str] = []
+    end_of_options = False
+    for arg in argv:
+        if end_of_options:
+            positionals.append(arg)
+        elif arg == "--":
+            end_of_options = True
+        elif arg == "-":
+            positionals.append(arg)
+        elif arg.startswith("-"):
+            options.append(arg)
+        else:
+            positionals.append(arg)
+    return {"options": options, "positionals": positionals}
+
+
+
